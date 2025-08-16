@@ -1,0 +1,50 @@
+.container { max-width: 1100px; margin: 0 auto; padding: 0 12px; }
+
+.navbar {
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  padding: 10px 0;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.02);
+}
+.navbar-inner { display:flex; align-items:center; justify-content:space-between; }
+.brand a { font-weight:700; color:var(--dark); text-decoration:none; font-size:20px; }
+.navbar nav { display:flex; gap:12px; align-items:center; }
+.btn { padding:6px 10px; border:1px solid #ccc; background:#fff; cursor:pointer; border-radius:6px; }
+.btn--small { padding:4px 8px; font-size:14px; }
+.btn--primary { background:var(--primary); color:#fff; border-color:var(--primary); }
+.btn--danger { background:var(--danger); color:#fff; border-color:var(--danger); }
+.btn--link { background:none; border:none; color:var(--dark); cursor:pointer; }
+.btn--muted { background:#f0f0f0; }
+
+.welcome { margin-right:8px; color:var(--muted); }
+
+.card { background:#fff; padding:16px; border-radius:8px; border:1px solid #eee; box-shadow: 0 3px 8px rgba(0,0,0,0.02); }
+.login-card { max-width:420px; margin: 24px auto; text-align:left; }
+.form-control { margin-bottom:12px; display:flex; flex-direction:column; }
+.form-control input, .form-control textarea, .form-control select {
+  padding:8px 10px; border-radius:6px; border:1px solid #ddd; font-size:14px;
+}
+.form-row { display:flex; gap:12px; }
+.error-text { color:var(--danger); font-size:13px; }
+.error-box { background:#feecec; color:var(--danger); padding:8px; border-radius:6px; margin-bottom:8px; }
+
+.task-page h2 { margin-top: 0; }
+.task-area { display:flex; gap:16px; margin-top: 12px; }
+.task-form-column { width: 360px; }
+.task-list-column { flex:1; }
+
+.empty-state { padding:20px; color:var(--muted); }
+
+.task-list { display:flex; flex-direction:column; gap:12px; }
+.task-card { padding:12px; border-radius:8px; background:#fff; border:1px solid #eee; }
+.task-card-header { display:flex; justify-content:space-between; align-items:center; }
+.task-meta { display:flex; gap:8px; align-items:center; }
+.status { padding:4px 8px; border-radius:12px; font-size:12px; text-transform:capitalize; }
+.status-todo { background:#f0f8ff; color:#2c6fb2; }
+.status-in-progress { background:#fff7e6; color:#b57400; }
+.status-completed { background:#e8f6ea; color:#2d8a44; }
+.priority-low { color:#2c6fb2; }
+.priority-medium { color:#b57d00; }
+.priority-high { color:#c0392b; }
+.task-desc { margin:8px 0; color:#444; }
+.task-footer { display:flex; justify-content:space-between; align-items:center; }
