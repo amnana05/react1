@@ -1,0 +1,87 @@
+/* src/styles/components.css */
+:root {
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --radius: 12px;
+  --shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Form */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+input, select, textarea {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: var(--radius);
+  font-size: 14px;
+}
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+  transition: 0.2s;
+}
+button:hover {
+  background: var(--primary-hover);
+}
+button.danger {
+  background: var(--danger);
+}
+button.success {
+  background: var(--success);
+}
+
+/* Card / Container */
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+/* Navbar */
+.navbar {
+  background: linear-gradient(90deg, #2563eb, #1d4ed8);
+  color: #fff;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.navbar a, .navbar button {
+  color: #fff;
+  background: transparent;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+.navbar a:hover, .navbar button:hover {
+  text-decoration: underline;
+}
+
+/* Task Item */
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid #eee;
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+}
+.task-title {
+  font-weight: 600;
+}
+.task-actions {
+  display: flex;
+  gap: 8px;
+}
