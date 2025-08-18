@@ -1,33 +1,15 @@
-import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { getCurrentUser, logout, isAuthenticated } from '../../api/authAPI';
+import React from "react";
 
-export default function Navbar() {
-  const navigate = useNavigate();
-  const user = getCurrentUser();
-
-  const handleLogout = () => {
-    logout();
-    navigate('/login', { replace: true });
-  };
-
+const Navbar = ({ user, onLogout }) => {
   return (
-    <header className="navbar">
-      <div className="container navbar-inner">
-        <div className="brand">
-          <Link to="/home">Task Manager</Link>
-        </div>
-        <nav>
-          {isAuthenticated() ? (
-            <>
-              <span className="welcome">Welcome, <b>{user?.username}</b></span>
-              <button className="btn btn--link" onClick={handleLogout}>Logout</button>
-            </>
-          ) : (
-            <Link className="btn btn--small" to="/login">Login</Link>
-          )}
-        </nav>
+    <nav className="navbar">
+      <h2>Task Manager</h2>
+      <div className="navbar-user">
+        {user && <span>Xin chào, {user.username}</span>}
+        <button onClick={onLogout}>Đăng xuất</button>
       </div>
-    </header>
+    </nav>
   );
-}
+};
+
+export default Navbar;

@@ -1,33 +1,10 @@
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
+const API_URL = "http://localhost:3001/users";
 
-export const login = async ({ username, password }) => {
-  // JSON Server supports query params to filter
-  const url = `${API_BASE_URL}/users?username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error('Không thể kết nối tới server');
-  const users = await res.json();
-  if (!users || users.length === 0) {
-    throw new Error('Username hoặc password không đúng');
+export const login = async (username, password) => {
+  const res = await fetch(`${API_URL}?username=${username}&password=${password}`);
+  const data = await res.json();
+  if (data.length > 0) {
+    return { success: true, user: data[0] };
   }
-  const user = users[0];
-  const token = btoa(`${user.username}:${Date.now()}`); // fake token
-  localStorage.setItem('token', token);
-  localStorage.setItem('user', JSON.stringify({ id: user.id, username: user.username, role: user.role }));
-  return { user, token };
+  return { success: false, message: "Sai tài khoản hoặc mật khẩu" };
 };
-
-export const logout = () => {
-  localStorage.removeItem('token');
-  localStorage.removeItem('user');
-};
-
-export const getCurrentUser = () => {
-  try {
-    const raw = localStorage.getItem('user');
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-};
-
-export const isAuthenticated = () => !!localStorage.getItem('token');

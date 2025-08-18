@@ -1,27 +1,25 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import Home from './pages/Home';
-import LoginPage from './pages/LoginPage';
-import ProtectedRoute from './routes/ProtectedRoute';
+import React, { useState } from "react";
+import Navbar from "./components/Navbar";
+import LoginForm from "./pages/LoginForm";
+import TaskManagement from "./pages/TaskManagement";
 
-function App() {
+const App = () => {
+  const [user, setUser] = useState(null);
+
+  const handleLogout = () => setUser(null);
+
   return (
-    <Router>
-      <Routes>
-        <Route path="/login" element={<LoginPage />} />
-        <Route
-          path="/home"
-          element={
-            <ProtectedRoute>
-              <Home />
-            </ProtectedRoute>
-          }
-        />
-        <Route path="/" element={<Navigate to="/home" replace />} />
-        <Route path="*" element={<Navigate to="/login" replace />} />
-      </Routes>
-    </Router>
+    <div>
+      {user ? (
+        <>
+          <Navbar user={user} onLogout={handleLogout} />
+          <TaskManagement />
+        </>
+      ) : (
+        <LoginForm onLogin={setUser} />
+      )}
+    </div>
   );
-}
+};
 
 export default App;
