@@ -6,6 +6,7 @@ import TaskManagement from './components/Tasks/TaskManagement';
 import { isAuthenticated, logout } from './api/authAPI';
 import './styles/App.css';
 
+// Route bảo vệ: chỉ cho vào khi đã đăng nhập
 function ProtectedRoute({ children }) {
   return isAuthenticated() ? children : <Navigate to="/login" replace />;
 }
@@ -13,16 +14,46 @@ function ProtectedRoute({ children }) {
 function App() {
   const [auth, setAuth] = React.useState(isAuthenticated());
 
+  // Sau khi login thành công
   const handleLogin = () => setAuth(true);
-  const handleLogout = () => { logout(); setAuth(false); };
+
+  // Logout
+  const handleLogout = () => {
+    logout();        // xoá token/session
+    setAuth(false);  // cập nhật lại state
+  };
 
   return (
     <BrowserRouter>
+      {/* Hiện Navbar khi đã đăng nhập */}
       {auth && <Navbar onLogout={handleLogout} />}
+
       <Routes>
-        <Route path="/login" element={auth ? <Navigate to="/" replace /> : <LoginForm onLogin={handleLogin} />} />
-        <Route path="/" element={<ProtectedRoute><TaskManagement /></ProtectedRoute>} />
-        <Route path="*" element={<Navigate to={auth ? '/' : '/login'} replace />} />
+        {/* Trang login */}
+        <Route 
+          path="/login" 
+          element={
+            auth 
+              ? <Navigate to="/" replace /> 
+              : <LoginForm onLogin={handleLogin} />
+          } 
+        />
+
+        {/* Trang chính: Task Management */}
+        <Route 
+          path="/" 
+          element={
+            <ProtectedRoute>
+              <TaskManagement />
+            </ProtectedRoute>
+          } 
+        />
+
+        {/* Redirect khi route không tồn tại */}
+        <Route 
+          path="*" 
+          element={<Navigate to={auth ? '/' : '/login'} replace />} 
+        />
       </Routes>
     </BrowserRouter>
   );

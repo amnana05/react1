@@ -1,17 +1,23 @@
 const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
 
-// Helpers for token persistence
+// Keys lưu token và user trong localStorage
 export const TOKEN_KEY = 'tm_token';
 export const USER_KEY = 'tm_user';
 
+// Helpers
 export const saveAuth = (user, token) => {
   localStorage.setItem(TOKEN_KEY, token);
   localStorage.setItem(USER_KEY, JSON.stringify(user));
 };
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY);
+
 export const getCurrentUser = () => {
-  try { return JSON.parse(localStorage.getItem(USER_KEY)); } catch { return null; }
+  try {
+    return JSON.parse(localStorage.getItem(USER_KEY));
+  } catch {
+    return null;
+  }
 };
 
 export const clearAuth = () => {
@@ -19,13 +25,13 @@ export const clearAuth = () => {
   localStorage.removeItem(USER_KEY);
 };
 
-// Fake JWT generator (for demo only)
+// Fake JWT generator (demo)
 const createFakeToken = (user) => {
   const payload = btoa(JSON.stringify({ id: user.id, username: user.username, iat: Date.now() }));
   return `fake.${payload}.token`;
 };
 
-// Login against JSON Server `users` collection
+// Login với db.json (JSON Server)
 export const login = async ({ username, password }) => {
   if (!username || username.trim().length < 3) {
     throw new Error('USERNAME_INVALID');
@@ -47,10 +53,10 @@ export const login = async ({ username, password }) => {
   if (!resp.ok) {
     throw new Error(`HTTP_${resp.status}`);
   }
+
   const users = await resp.json();
   if (!Array.isArray(users) || users.length === 0) {
-    const err = new Error('INVALID_CREDENTIALS');
-    throw err;
+    throw new Error('INVALID_CREDENTIALS');
   }
 
   const user = users[0];
@@ -59,6 +65,7 @@ export const login = async ({ username, password }) => {
   return { user, token };
 };
 
+// Logout
 export const logout = () => {
   clearAuth();
 };

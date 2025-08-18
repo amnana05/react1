@@ -4,12 +4,15 @@ import '../../styles/components.css';
 
 function Navbar({ onLogout }) {
   const user = getCurrentUser();
+
   return (
     <nav className="navbar">
-      <div className="nav-left">Task Manager</div>
+      <div className="nav-left">
+        <span className="logo">🚀 Task Manager</span>
+      </div>
       <div className="nav-right">
-        {user && <span className="welcome">Welcome, {user.username}</span>}
-        <button className="btn-light" onClick={onLogout}>Logout</button>
+        {user && <span className="welcome">Xin chào, <b>{user.username}</b></span>}
+        <button className="btn-logout" onClick={onLogout}>Đăng xuất</button>
       </div>
     </nav>
   );
